@@ -388,6 +388,12 @@ public class Fachada {
             estudanteParcial.setEndereco(enderecoService.editarEndereco(estudante.getEndereco().getId(), enderecoAtualizado));
         }
 
+        estudanteParcial.setDocumentos(null);
+        estudanteParcial.setAtivo(null);
+        if (estudanteUpdateRequest.getDeficiente() == null) {
+            estudanteParcial.setDeficiente(estudante.isDeficiente());
+        }
+
         Estudante estudanteAtualizado = estudanteService.atualizarEstudante(estudanteParcial, estudante);
         return new EstudanteResponse(estudanteAtualizado, modelMapper);
     }
